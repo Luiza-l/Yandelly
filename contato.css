@@ -13,13 +13,14 @@ body {
 
 /*-----navba----*/
 .topo {
-    align-items: center;
     background-color: #ffffff;
     display: grid;
+    align-items: center;
+    justify-content: space-between;
     gap: 24px;
     grid-template-columns: 1fr auto 1fr;
-    justify-content: space-between;
-    padding: 8px 6%;
+    padding: 20px 6%;
+    position: sticky;
     top: 0;
     z-index: 10;
 }
