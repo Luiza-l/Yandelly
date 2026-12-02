@@ -7,46 +7,55 @@
     <link rel="shortcut icon" href="imagens/logo-favicon.png" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="sobrenos.css">
-    <title>Yandelly</title>
+    <link rel="stylesheet" href="navbar.css">
+    <title>Nossa história | Yandelly Distribuidora</title>
 </head>
 <body>
     <header class="topo">
         <a href="index.html#inicio" class="logo-link">
             <img src="imagens/logo.png" alt="Yandelly Distribuidora" id="logo">
         </a>
-        <nav>
+
+        <nav aria-label="Menu principal">
             <a href="index.html#inicio" class="link-nav">Início</a>
             <a href="produtos.html" class="link-nav">Produtos</a>
-            <a href="sobrenos.html" class="link-nav">Nossa história</a>
+            <a href="sobrenos.html" class="link-nav" aria-current="page">Nossa história</a>
             <a href="contato.html" class="link-nav">Contato</a>
         </nav>
-        <a class="icone-carrinho" href="produtos.html#todos" aria-label="Carrinho de compras" title="Carrinho de compras">
+        <button class="icone-carrinho" type="button" onclick="abrirCarrinho()" aria-controls="painel-carrinho" aria-haspopup="dialog" aria-label="Abrir carrinho de compras" title="Carrinho de compras">
             <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
             <span class="contador-carrinho" id="contador-carrinho" aria-live="polite">0</span>
-        </a>
+        </button>
     </header>
 
     <main class="pagina-historia">
-        <section class="titulo-historia">
-            <h1>Nossa história</h1>
-            <p>Uma empresa de família, feita com dedicação e vontade de crescer.</p>
+        <section class="origem">
+            <div>
+                <h1>Nossa história</h1>
+                <p class="abertura">A história da Yandelly começou com um casal, sorvetes e picolés.</p>
+                <p>Sueli era criança quando saiu da Bahia com a família em busca de novas oportunidades em São Paulo. Anos depois, já casada com Adriano, decidiu abrir um negócio com o marido.</p>
+                <p>Em 2017, os dois começaram a fornecer sorvetes e picolés. Com o tempo, os salgadinhos, os doces e as guloseimas também passaram a fazer parte do que o casal oferecia.</p>
+            </div>
+            <figure class="foto-fundadores">
+                <img src="imagens/foto-casal.jfif" alt="Retrato do casal Sueli e Adriano" width="1080" height="810">
+                <figcaption>Sueli e Adriano, fundadores da Yandelly.</figcaption>
+            </figure>
         </section>
 
-        <section class="bloco-historia">
-            <div class="texto-historia">
-                <h2>Um sonho que começou em família</h2>
-                <p>Sueli veio da Bahia para São Paulo ainda criança, junto com a família, em busca de novas oportunidades. Em 2017, ao lado do marido, Adriano, decidiu começar o próprio negócio, fornecendo sorvetes e picolés.</p>
+        <section class="nome-yandelly">
+            <div>
+                <h2>De Yanni e Adrielly veio o nome Yandelly</h2>
+                <p>As filhas de Sueli e Adriano também fazem parte dessa história. Quando chegou a hora de dar nome à distribuidora, o casal juntou o início de Yanni ao final de Adrielly. Foi assim que nasceu o nome Yandelly.</p>
+                <p>As duas aparecem também na ilustração da marca. Quem vê o desenho da Yandelly conhece um pouco da família que deu origem à empresa.</p>
             </div>
-            <img class="imagem-historia" src="imagens/foto-casal.jfif" alt="Sueli e Adriano, fundadores da Yandelly">
+            <img src="imagens/logo-desenho.png" alt="Ilustração de Yanni e Adrielly na marca da distribuidora" width="669" height="864">
         </section>
 
-        <section class="bloco-historia">
-            <img class="imagem-historia ilustracao-historia" src="imagens/logo-desenho.png" alt="Ilustração das filhas que inspiraram o nome Yandelly">
-            <div class="texto-historia">
-                <h2>Uma distribuidora que cresceu</h2>
-                <p>Com trabalho e dedicação, o negócio cresceu e passou a distribuir salgadinhos, doces e guloseimas. O nome Yandelly reúne os nomes das filhas, Yanni e Adrielly, e leva esse carinho para a identidade da empresa.</p>
-                <p>Hoje, a Yandelly atende lojas e clientes que procuram produtos gostosos para revender ou aproveitar em casa.</p>
-            </div>
+        <section class="historia-hoje">
+            <h2>A distribuidora hoje</h2>
+            <p>Hoje, a Yandelly atende tanto quem abastece as prateleiras de uma loja quanto quem escolhe um doce para levar para casa. No catálogo, os salgadinhos dividem espaço com paçocas, cocadas, pés de moleque e geleias de frutas.</p>
+            <p>As lojas podem comprar no atacado e consultar as condições de entrega. Para quem procura seus sabores preferidos em menor quantidade, a distribuidora também vende no varejo.</p>
+            <a href="produtos.html">Conheça nossos produtos <span aria-hidden="true">→</span></a>
         </section>
     </main>
 
@@ -60,6 +69,16 @@
         </div>
         <p class="copyright">© 2026 Yandelly Distribuidora. Todos os direitos reservados.</p>
     </footer>
+    <div class="fundo-carrinho" id="fundo-carrinho" onclick="fecharCarrinho()" hidden></div>
+    <aside class="painel-carrinho" id="painel-carrinho" aria-labelledby="titulo-carrinho" aria-modal="true" role="dialog" hidden>
+        <button class="fechar-carrinho" id="fechar-carrinho" type="button" onclick="fecharCarrinho()" aria-label="Fechar carrinho">&times;</button>
+        <h2 id="titulo-carrinho">Seu carrinho</h2>
+        <div class="itens-carrinho" id="itens-carrinho"></div>
+        <div class="resumo-carrinho">
+            <p>Total <strong id="total-carrinho">R$ 0,00</strong></p>
+            <button class="finalizar-carrinho" id="finalizar-carrinho" type="button" onclick="finalizarPedido()">Finalizar pelo WhatsApp</button>
+        </div>
+    </aside>
     <script src="Javascript/main.js"></script>
 </body>
 </html>

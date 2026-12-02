@@ -7,6 +7,7 @@
     <link rel="shortcut icon" href="imagens/logo-favicon.png" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navbar.css">
     <title>Yandelly</title>
 </head>
 <body>
@@ -15,16 +16,16 @@
             <img src="imagens/logo.png" alt="Yandelly Distribuidora" id="logo">
         </a>
 
-        <nav>
-            <a href="index.html#inicio" class="link-nav">Início</a>
+        <nav aria-label="Menu principal">
+            <a href="index.html#inicio" class="link-nav" aria-current="page">Início</a>
             <a href="produtos.html" class="link-nav">Produtos</a>
             <a href="sobrenos.html" class="link-nav">Nossa história</a>
             <a href="contato.html" class="link-nav">Contato</a>
         </nav>
-        <a class="icone-carrinho" href="produtos.html#todos" aria-label="Carrinho de compras" title="Carrinho de compras">
+        <button class="icone-carrinho" type="button" onclick="abrirCarrinho()" aria-controls="painel-carrinho" aria-haspopup="dialog" aria-label="Abrir carrinho de compras" title="Carrinho de compras">
             <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
             <span class="contador-carrinho" id="contador-carrinho" aria-live="polite">0</span>
-        </a>
+        </button>
     </header>
 
     <main>
@@ -100,6 +101,16 @@
         </div>
         <p class="copyright">© 2026 Yandelly Distribuidora. Todos os direitos reservados.</p>
     </footer>
+    <div class="fundo-carrinho" id="fundo-carrinho" onclick="fecharCarrinho()" hidden></div>
+    <aside class="painel-carrinho" id="painel-carrinho" aria-labelledby="titulo-carrinho" aria-modal="true" role="dialog" hidden>
+        <button class="fechar-carrinho" id="fechar-carrinho" type="button" onclick="fecharCarrinho()" aria-label="Fechar carrinho">&times;</button>
+        <h2 id="titulo-carrinho">Seu carrinho</h2>
+        <div class="itens-carrinho" id="itens-carrinho"></div>
+        <div class="resumo-carrinho">
+            <p>Total <strong id="total-carrinho">R$ 0,00</strong></p>
+            <button class="finalizar-carrinho" id="finalizar-carrinho" type="button" onclick="finalizarPedido()">Finalizar pelo WhatsApp</button>
+        </div>
+    </aside>
     <script src="Javascript/main.js"></script>
 </body>
 </html>
